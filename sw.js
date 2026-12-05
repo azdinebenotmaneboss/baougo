@@ -1,5 +1,5 @@
 // BaouGo – cache hors ligne. Changer VERSION à chaque mise à jour des contenus.
-const VERSION = "baougo-v11";
+const VERSION = "baougo-v12";
 const FICHIERS = [
   "./", "index.html", "manifest.webmanifest", "agenda.json", "actus.json",
   "img/logo.png", "img/filigrane.jpg", "img/sommet.jpg",
