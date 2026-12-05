@@ -1,0 +1,71 @@
+{
+  "_aide": "Agenda des animations et infos importantes. Pour ajouter une ligne : copier un bloc, changer les champs. Dates au format AAAA-MM-JJ. type = evenement ou alerte. navette (facultatif) = horaires spéciaux de la navette ce jour-là, ex. 09:30-21:00.",
+  "items": [
+    {
+      "type": "evenement",
+      "emoji": "🎄",
+      "titre": "Marché de Noël",
+      "debut": "2026-12-05",
+      "fin": "2026-12-05",
+      "horaire": "10h–20h · illuminations à 18h30",
+      "lieu": "Village, place de l'église",
+      "detail": "Navette gratuite depuis l'école Les Prés de 9h30 à 21h",
+      "navette": "09:30-21:00",
+      "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🎭",
+      "titre": "Spectacle « L'école des lutins »",
+      "debut": "2026-12-09",
+      "fin": "2026-12-09",
+      "horaire": "15h",
+      "lieu": "Salle Saint-Jean-Baptiste",
+      "detail": "Gratuit, sur inscription",
+      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🎶",
+      "titre": "Concert de Noël avec OK Chorale",
+      "debut": "2026-12-12",
+      "fin": "2026-12-12",
+      "horaire": "20h",
+      "lieu": "Église Saint-Jean-Baptiste",
+      "detail": "Gratuit",
+      "lien": "https://www.explorenicecotedazur.com/evenement/concert-de-noel-avec-ok-chorale-a-saint-jeannet/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "📚",
+      "titre": "Contes de Noël et goûter",
+      "debut": "2026-12-16",
+      "fin": "2026-12-16",
+      "horaire": "15h30",
+      "lieu": "Médiathèque Le Four à Pain",
+      "detail": "Goûter offert par la municipalité",
+      "lien": "https://www.explorenicecotedazur.com/?p=104623"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🔎",
+      "titre": "Enquête immersive de Noël",
+      "debut": "2026-12-18",
+      "fin": "2026-12-18",
+      "horaire": "20h–22h30",
+      "lieu": "Médiathèque Le Four à Pain",
+      "detail": "Gratuit · dès 6 ans",
+      "lien": "https://cotedazurfrance.fr/offres/enquete-immersive-de-noel-saint-jeannet-fr-6921295/"
+    },
+    {
+      "type": "alerte",
+      "emoji": "🚧",
+      "titre": "Sentier du Baou de Saint-Jeannet fermé entre les balises 84 et 85",
+      "debut": "2026-12-01",
+      "fin": "2026-12-31",
+      "horaire": "Travaux prolongés, probablement jusqu'à mi-décembre",
+      "ecran": "pied",
+      "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"
+    }
+  ]
+}

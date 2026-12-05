@@ -1,7 +1,7 @@
 // BaouGo – cache hors ligne. Changer VERSION à chaque mise à jour des contenus.
-const VERSION = "baougo-v10";
+const VERSION = "baougo-v11";
 const FICHIERS = [
-  "./", "index.html", "manifest.webmanifest",
+  "./", "index.html", "manifest.webmanifest", "agenda.json", "actus.json",
   "img/logo.png", "img/filigrane.jpg", "img/sommet.jpg",
   "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png",
   "fonts/fraunces-latin-600-normal.woff2", "fonts/fraunces-latin-700-normal.woff2",
@@ -19,7 +19,7 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   if (e.request.method !== "GET" || new URL(e.request.url).origin !== location.origin) return;
   e.respondWith(
-    fetch(e.request).then(r => { const copie = r.clone(); caches.open(VERSION).then(c => c.put(e.request, copie)); return r; })
-      .catch(() => caches.match(e.request).then(r => r || caches.match("index.html")))
+    fetch(e.request).then(r => { if (r.ok) { const copie = r.clone(); caches.open(VERSION).then(c => c.put(e.request.url.split("?")[0], copie)); } return r; })
+      .catch(() => caches.match(e.request, { ignoreSearch: true }).then(r => r || caches.match("index.html")))
   );
 });

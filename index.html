@@ -136,6 +136,35 @@ nav button.active{color:var(--encre);background:var(--or);font-weight:700}
 .nav-gps .btn{margin-top:0}
 .btn.waze{background:#33ccff;color:#0b2a3c}
 .nav-gps .alt{font-size:12.5px;color:var(--doux)}
+/* ---- Bandeau d'actualités ---- */
+.ticker{position:relative;z-index:1;display:flex;align-items:center;gap:8px;margin:14px auto 0;max-width:460px;background:rgba(255,255,255,.92);border:1px solid #cfe0f2;border-radius:14px;padding:7px 8px 7px 10px;text-align:left;box-shadow:0 3px 10px rgba(10,63,128,.10);backdrop-filter:blur(4px)}
+.ticker[hidden]{display:none}
+.ticker .tk-zone{flex:1;min-width:0;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--encre);text-decoration:none;background:none;border:0;padding:0;font:inherit;text-align:left}
+.ticker .tk-badge{flex:0 0 auto;font-size:10.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:3px 7px;border-radius:999px;white-space:nowrap}
+.tk-auj{background:#b1432f;color:#fff}
+.tk-info{background:var(--or);color:#3b2e00}
+.tk-avenir{background:var(--olive);color:#fff}
+.tk-actu{background:var(--vert-c);color:#2b7231}
+.ticker .tk-texte{flex:1;min-width:0;font-size:13.5px;font-weight:600;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;transition:opacity .35s,transform .35s}
+.ticker .tk-texte small{font-weight:400;color:var(--doux)}
+.ticker .tk-texte.sortie{opacity:0;transform:translateY(-6px)}
+.ticker .tk-tout{flex:0 0 auto;border:0;background:var(--olive-c);color:var(--olive);font:inherit;font-size:12px;font-weight:700;border-radius:10px;padding:6px 8px;cursor:pointer;white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.ticker .tk-texte{transition:none}}
+/* ---- Panneau « Agenda & actus » ---- */
+.feuille-fond{position:fixed;inset:0;background:rgba(18,50,79,.45);z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.feuille-fond[hidden]{display:none}
+.feuille-actus{background:var(--carte);width:100%;max-width:640px;max-height:82vh;overflow:auto;border-radius:20px 20px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));box-shadow:0 -8px 30px rgba(0,0,0,.2);border-top:4px solid var(--or)}
+.feuille-actus .fa-tete{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.feuille-actus h2{font-size:19px}
+.feuille-actus .fa-fermer{border:0;background:var(--olive-c);color:var(--olive);font-size:15px;font-weight:700;border-radius:50%;width:34px;height:34px;cursor:pointer}
+.feuille-actus h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--doux);margin:14px 0 6px;font-family:Inter,sans-serif}
+.fa-ligne{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px solid var(--ligne);color:var(--encre);text-decoration:none}
+.fa-ligne .fa-date{flex:0 0 52px;text-align:center;font-size:11px;font-weight:700;color:var(--olive);background:var(--olive-c);border-radius:9px;padding:5px 2px;line-height:1.15}
+.fa-ligne .fa-date b{display:block;font-size:17px;font-family:Fraunces,serif}
+.fa-ligne .fa-txt{flex:1;min-width:0;font-size:14px;font-weight:600}
+.fa-ligne .fa-txt small{display:block;font-weight:400;color:var(--doux);font-size:12.5px;margin-top:2px}
+.fa-ligne .fa-fl{color:var(--olive);font-weight:700}
+.fa-pied{font-size:11.5px;color:var(--doux);margin-top:12px}
 .src{font-size:11.5px;color:var(--doux);margin-top:8px}
 </style>
 </head>
@@ -147,6 +176,10 @@ nav button.active{color:var(--encre);background:var(--or);font-weight:700}
       <div class="marque"><span class="b">Baou</span><span class="g">Go</span><svg class="feuille" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 3C10 3 4 8 4 15c0 2 .6 3.6 1.4 4.8C7 13 11 10 16 8c-4 3-7 6-8.6 11.6C8.6 20.5 10 21 12 21c6 0 9-6 8-18z" fill="#3a9440"/></svg></div>
       <p>Garez-vous en bas, montez léger</p>
       <div class="pills"><button data-go="navette">🚐 navette</button><button data-go="pied">🥾 marche</button><button data-go="parkings">🅿️ parkings</button><button data-go="velo">🚲 vélo</button></div>
+      <div class="ticker" id="ticker" hidden aria-live="polite">
+        <a class="tk-zone" id="tkZone" href="#" target="_blank" rel="noopener"><span class="tk-badge" id="tkBadge"></span><span class="tk-texte" id="tkTexte"></span></a>
+        <button class="tk-tout" id="tkTout" aria-label="Voir tout l'agenda et les actualités">Tout ›</button>
+      </div>
     </div>
   </div>
 </header>
@@ -290,6 +323,7 @@ nav button.active{color:var(--encre);background:var(--or);font-weight:700}
 
 <!-- A PIED -->
 <section class="vue" id="v-pied">
+  <div id="alertesPied"></div>
   <div class="carte">
     <h2>🥾 Monter à pied</h2>
     <p style="margin:4px 0 0">Du <b>parking des Prés / Peyron</b> jusqu'au village : environ <b>20 à 30 min</b> de marche.</p>
@@ -395,6 +429,100 @@ nav button.active{color:var(--encre);background:var(--or);font-weight:700}
 </section>
 </main>
 
+<div class="feuille-fond" id="faFond" hidden>
+  <div class="feuille-actus" role="dialog" aria-modal="true" aria-labelledby="faTitre">
+    <div class="fa-tete"><h2 id="faTitre">📣 Agenda &amp; actus</h2><button class="fa-fermer" id="faFermer" aria-label="Fermer">✕</button></div>
+    <div id="faContenu"></div>
+    <p class="fa-pied" id="faPied"></p>
+  </div>
+</div>
+<!--SECOURS--><script type="application/json" id="secoursAgenda">{
+  "_aide": "Agenda des animations et infos importantes. Pour ajouter une ligne : copier un bloc, changer les champs. Dates au format AAAA-MM-JJ. type = evenement ou alerte. navette (facultatif) = horaires spéciaux de la navette ce jour-là, ex. 09:30-21:00.",
+  "items": [
+    {
+      "type": "evenement",
+      "emoji": "🎄",
+      "titre": "Marché de Noël",
+      "debut": "2026-12-05",
+      "fin": "2026-12-05",
+      "horaire": "10h–20h · illuminations à 18h30",
+      "lieu": "Village, place de l'église",
+      "detail": "Navette gratuite depuis l'école Les Prés de 9h30 à 21h",
+      "navette": "09:30-21:00",
+      "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🎭",
+      "titre": "Spectacle « L'école des lutins »",
+      "debut": "2026-12-09",
+      "fin": "2026-12-09",
+      "horaire": "15h",
+      "lieu": "Salle Saint-Jean-Baptiste",
+      "detail": "Gratuit, sur inscription",
+      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🎶",
+      "titre": "Concert de Noël avec OK Chorale",
+      "debut": "2026-12-12",
+      "fin": "2026-12-12",
+      "horaire": "20h",
+      "lieu": "Église Saint-Jean-Baptiste",
+      "detail": "Gratuit",
+      "lien": "https://www.explorenicecotedazur.com/evenement/concert-de-noel-avec-ok-chorale-a-saint-jeannet/"
+    },
+    {
+      "type": "evenement",
+      "emoji": "📚",
+      "titre": "Contes de Noël et goûter",
+      "debut": "2026-12-16",
+      "fin": "2026-12-16",
+      "horaire": "15h30",
+      "lieu": "Médiathèque Le Four à Pain",
+      "detail": "Goûter offert par la municipalité",
+      "lien": "https://www.explorenicecotedazur.com/?p=104623"
+    },
+    {
+      "type": "evenement",
+      "emoji": "🔎",
+      "titre": "Enquête immersive de Noël",
+      "debut": "2026-12-18",
+      "fin": "2026-12-18",
+      "horaire": "20h–22h30",
+      "lieu": "Médiathèque Le Four à Pain",
+      "detail": "Gratuit · dès 6 ans",
+      "lien": "https://cotedazurfrance.fr/offres/enquete-immersive-de-noel-saint-jeannet-fr-6921295/"
+    },
+    {
+      "type": "alerte",
+      "emoji": "🚧",
+      "titre": "Sentier du Baou de Saint-Jeannet fermé entre les balises 84 et 85",
+      "debut": "2026-12-01",
+      "fin": "2026-12-31",
+      "horaire": "Travaux prolongés, probablement jusqu'à mi-décembre",
+      "ecran": "pied",
+      "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"
+    }
+  ]
+}</script>
+<script type="application/json" id="secoursActus">{
+  "maj": "2026-12-05T11:30:00Z",
+  "source": "https://www.saintjeannet.org/",
+  "items": [
+    {"titre": "Travaux sur les réseaux d'eaux usées – Chemin du Moulin et chemin du Peyron", "date": "2026-12-02", "lien": "https://www.saintjeannet.org/travaux-sur-les-reseaux-deaux-usees-chemin-du-moulin-et-chemin-du-peyron/"},
+    {"titre": "Marché de Noël de Saint-Jeannet", "date": "2026-12-02", "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"},
+    {"titre": "L'ÉCOLE DES LUTINS🎄", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"},
+    {"titre": "Fermetures exceptionnelles de la poste communale", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/fermetures-exceptionnelles-de-la-poste-communale/"},
+    {"titre": "Agence mobile vous rend visite", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/agence-mobile-vous-rend-visite/"},
+    {"titre": "📢 INFO TRAVAUX – Sentier du Baou de Saint-Jeannet", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"},
+    {"titre": "🍽️ Du nouveau dans les assiettes de nos écoliers", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"},
+    {"titre": "Concours de gourmandises de Noël", "date": "2026-11-27", "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"},
+    {"titre": "Programmation culturelle hivernale 2026-2027", "date": "2026-11-24", "lien": "https://www.saintjeannet.org/programmation-culturelle-hivernale-2026-2027/"},
+    {"titre": "🎄✨ LE CALENDRIER DE L'AVENT DE LA COMMUNE EST DE RETOUR ! 🎁", "date": "2026-11-21", "lien": "https://www.saintjeannet.org/calendrier-de-lavent-de-la-commune/"}
+  ]
+}</script><!--/SECOURS-->
 <nav>
   <button class="active" data-go="accueil"><span class="ic">🏠</span>Accueil</button>
   <button data-go="navette"><span class="ic">🚐</span>Navette</button>
@@ -421,12 +549,22 @@ go(location.hash.slice(1)||"accueil");
 function hm(d){return d.getHours()*60+d.getMinutes();}
 function hauteSaison(d){const mo=d.getMonth();return mo>=4&&mo<=9;}
 function jourService(d){const j=d.getDay();return j===6||(j===0&&hauteSaison(d));}
+let NAVETTE_SPECIALE=[]; // horaires exceptionnels (fêtes), alimentés par l'agenda
+function hhmm(v){const [h,mi]=v.split(":").map(Number);return h*60+mi;}
+function fmtH(mn){const h=Math.floor(mn/60),mi=mn%60;return h+"h"+String(mi).padStart(2,"0");}
+function navetteSpecialeDu(d){const j=isoJour(d);return NAVETTE_SPECIALE.find(e=>e.debut<=j&&j<=e.fin);}
 function statutNavette(){
   const d=new Date(), m=hm(d), haute=hauteSaison(d);
   const p=document.getElementById("pNav"), t=document.getElementById("navTitre"), x=document.getElementById("navTexte");
   document.getElementById("tagSaison").textContent=haute?"Haute saison · sam. & dim.":"Basse saison · samedi";
   document.getElementById("sHaute").classList.toggle("actuelle",haute);
   document.getElementById("sBasse").classList.toggle("actuelle",!haute);
+  const sp=navetteSpecialeDu(d);
+  if(sp){
+    const [a,b]=sp.navette.split("-").map(hhmm);
+    if(m>=a&&m<b){p.className="pastille on";t.textContent="Navette en service · "+sp.titre;x.textContent="Horaires spéciaux jusqu'à "+fmtH(b)+" · départ parking des Prés";return;}
+    if(m<a){p.className="pastille off";t.textContent="Navette spéciale · "+sp.titre;x.textContent="Aujourd'hui de "+fmtH(a)+" à "+fmtH(b)+" · départ parking des Prés";return;}
+  }
   const ouvert=jourService(d)&&((m>=570&&m<780)||(m>=840&&m<1050));
   p.className="pastille "+(ouvert?"on":"off");
   if(ouvert){t.textContent="Navette en service";x.textContent="Jusqu'à "+(m<780?"13h00":"17h30")+" · départ parking des Prés";return;}
@@ -441,6 +579,93 @@ function statutNavette(){
   x.textContent="Prochain service : "+prochain+" · "+(haute?"haute saison (sam. & dim.)":"basse saison (samedi uniquement)");
 }
 statutNavette(); setInterval(statutNavette,60000);
+
+// ---- Agenda & actualités de la commune ----
+// Sources, dans l'ordre : dépôt GitHub (mis à jour automatiquement), dossier de l'appli, copie intégrée.
+const SOURCES_DONNEES=["https://raw.githubusercontent.com/azdinebenotmaneboss/baougo/main/","./"];
+const JOURS_ACTUS=10, JOURS_AVENIR=30;
+function isoJour(d){return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function ajoutJours(iso,n){const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+n);return isoJour(d);}
+function adoucir(t){const l=t.replace(/[^A-Za-zÀ-ÿ]/g,"");if(l.length>6&&l===l.toUpperCase()){t=t.toLowerCase();return t.charAt(0).toUpperCase()+t.slice(1);}return t;}
+function esc(t){return String(t||"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));}
+function lienSur(u){return /^https:\/\//.test(u||"")?u:"#";}
+function dateCourte(iso){return new Date(iso+"T12:00:00").toLocaleDateString("fr-FR",{weekday:"short",day:"numeric",month:"short"}).replace(/\./g,"");}
+async function chargerJSON(nom,secoursId){
+  for(const base of SOURCES_DONNEES){
+    try{const r=await fetch(base+nom+"?v="+Date.now(),{cache:"no-store"});if(r.ok){const j=await r.json();if(j&&Array.isArray(j.items))return j;}}catch(e){}
+  }
+  try{return JSON.parse(document.getElementById(secoursId).textContent);}catch(e){return {items:[]};}
+}
+let TICKER=[], TK_I=0, TK_MINUTEUR=null, ACTUS_MAJ="";
+function construireListes(agenda,actus){
+  const auj=isoJour(new Date());
+  const ag=(agenda.items||[]).filter(e=>e.debut&&e.fin&&e.fin>=auj);
+  const enCours=ag.filter(e=>e.debut<=auj);
+  const aVenir=ag.filter(e=>e.debut>auj&&e.debut<=ajoutJours(auj,JOURS_AVENIR)).sort((a,b)=>a.debut.localeCompare(b.debut));
+  const liensAgenda=new Set(ag.map(e=>e.lien));
+  const limite=ajoutJours(auj,-JOURS_ACTUS);
+  const recentes=(actus.items||[]).filter(a=>a.date&&a.date>=limite&&!liensAgenda.has(a.lien)).sort((a,b)=>b.date.localeCompare(a.date));
+  NAVETTE_SPECIALE=ag.filter(e=>e.navette&&/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.navette));
+  return {enCours,aVenir,recentes};
+}
+function itemsTicker(L){
+  const t=[];
+  L.enCours.filter(e=>e.type!=="alerte").forEach(e=>t.push({badge:"Aujourd'hui",cls:"tk-auj",txt:(e.emoji?e.emoji+" ":"")+e.titre,sub:[e.horaire,e.lieu].filter(Boolean).join(" · "),lien:e.lien}));
+  L.enCours.filter(e=>e.type==="alerte").forEach(e=>t.push({badge:"Info",cls:"tk-info",txt:(e.emoji?e.emoji+" ":"")+e.titre,sub:e.horaire,lien:e.lien}));
+  L.aVenir.forEach(e=>t.push({badge:dateCourte(e.debut),cls:"tk-avenir",txt:(e.emoji?e.emoji+" ":"")+e.titre,sub:[e.horaire,e.lieu].filter(Boolean).join(" · "),lien:e.lien}));
+  L.recentes.slice(0,6).forEach(a=>t.push({badge:"Actu",cls:"tk-actu",txt:adoucir(a.titre),sub:"",lien:a.lien}));
+  return t;
+}
+function afficherTicker(){
+  const it=TICKER[TK_I%TICKER.length], tx=document.getElementById("tkTexte");
+  tx.classList.add("sortie");
+  setTimeout(()=>{
+    document.getElementById("tkBadge").className="tk-badge "+it.cls;
+    document.getElementById("tkBadge").textContent=it.badge;
+    tx.innerHTML=esc(it.txt)+(it.sub?" <small>· "+esc(it.sub)+"</small>":"");
+    const z=document.getElementById("tkZone"); z.href=lienSur(it.lien);
+    tx.classList.remove("sortie");
+  },TK_MINUTEUR?300:0);
+}
+function demarrerTicker(){
+  const box=document.getElementById("ticker");
+  if(!TICKER.length){box.hidden=true;return;}
+  box.hidden=false; TK_I=0; afficherTicker();
+  clearInterval(TK_MINUTEUR);
+  if(TICKER.length>1) TK_MINUTEUR=setInterval(()=>{TK_I++;afficherTicker();},5000);
+}
+function ligneHTML(e,dateIso,sousTitre){
+  const d=new Date(dateIso+"T12:00:00");
+  const jour=d.toLocaleDateString("fr-FR",{weekday:"short"}).replace(/\./g,""), num=d.getDate(), mois=d.toLocaleDateString("fr-FR",{month:"short"}).replace(/\./g,"");
+  return '<a class="fa-ligne" href="'+esc(lienSur(e.lien))+'" target="_blank" rel="noopener"><span class="fa-date">'+esc(jour)+'<b>'+num+'</b>'+esc(mois)+'</span><span class="fa-txt">'+esc((e.emoji?e.emoji+" ":"")+adoucir(e.titre))+(sousTitre?'<small>'+esc(sousTitre)+'</small>':'')+'</span><span class="fa-fl">›</span></a>';
+}
+function remplirPanneau(L){
+  const auj=isoJour(new Date()); let h="";
+  if(L.enCours.length){h+="<h3>En ce moment</h3>";L.enCours.forEach(e=>h+=ligneHTML(e,auj,[e.horaire,e.lieu,e.detail].filter(Boolean).join(" · ")));}
+  if(L.aVenir.length){h+="<h3>À venir</h3>";L.aVenir.forEach(e=>h+=ligneHTML(e,e.debut,[e.horaire,e.lieu,e.detail].filter(Boolean).join(" · ")));}
+  if(L.recentes.length){h+="<h3>Actualités de la mairie</h3>";L.recentes.forEach(a=>h+=ligneHTML(a,a.date,""));}
+  if(!h) h='<p class="muted">Aucune actualité pour le moment.</p>';
+  document.getElementById("faContenu").innerHTML=h;
+  document.getElementById("faPied").innerHTML='Actualités : <a href="https://www.saintjeannet.org/" target="_blank" rel="noopener">site de la mairie</a>'+(ACTUS_MAJ?' · vérifiées le '+esc(new Date(ACTUS_MAJ).toLocaleDateString("fr-FR",{day:"numeric",month:"long"})):"");
+}
+function remplirAlertes(L){
+  const z=document.getElementById("alertesPied"); if(!z) return;
+  z.innerHTML=L.enCours.filter(e=>e.type==="alerte"&&e.ecran==="pied").map(e=>'<div class="alerte">'+esc((e.emoji||"⚠️")+" ")+'<b>'+esc(e.titre)+'</b>'+(e.horaire?'<br>'+esc(e.horaire):'')+(e.lien?' · <a href="'+esc(lienSur(e.lien))+'" target="_blank" rel="noopener">Plus d\'infos</a>':'')+'</div>').join("");
+}
+function ouvrirPanneau(){document.getElementById("faFond").hidden=false;}
+function fermerPanneau(){document.getElementById("faFond").hidden=true;}
+document.getElementById("tkTout").addEventListener("click",ouvrirPanneau);
+document.getElementById("faFermer").addEventListener("click",fermerPanneau);
+document.getElementById("faFond").addEventListener("click",e=>{if(e.target.id==="faFond")fermerPanneau();});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")fermerPanneau();});
+async function chargerActus(){
+  const [agenda,actus]=await Promise.all([chargerJSON("agenda.json","secoursAgenda"),chargerJSON("actus.json","secoursActus")]);
+  ACTUS_MAJ=actus.maj||"";
+  const L=construireListes(agenda,actus);
+  TICKER=itemsTicker(L); demarrerTicker(); remplirPanneau(L); remplirAlertes(L); statutNavette();
+}
+chargerActus(); setInterval(chargerActus,30*60*1000);
+
 
 
 // Calculateur CO2
