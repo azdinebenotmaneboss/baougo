@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-05T11:27:23Z",
+  "maj": "2026-12-05T16:58:31Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "LA MAGIE DE NOËL EN MUSIQUE À SAINT-JEANNET !",
+      "date": "2026-12-05",
+      "lien": "https://www.saintjeannet.org/la-magie-de-noel-en-musique-a-saint-jeannet/"
+    },
     {
       "titre": "Travaux sur les réseaux d’eaux usées – Chemin du Moulin et chemin du Peyron",
       "date": "2026-12-02",
@@ -46,11 +51,6 @@
       "titre": "Concours de gourmandises de Noël",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"
-    },
-    {
-      "titre": "Mutuelle santé pour tous les Saint-Jeannois",
-      "date": "2026-11-24",
-      "lien": "https://www.saintjeannet.org/mutuelle-sante-pour-tous-les-saint-jeannois/"
     }
   ]
 }
