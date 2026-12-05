@@ -508,19 +508,59 @@ nav button.active{color:var(--encre);background:var(--or);font-weight:700}
   ]
 }</script>
 <script type="application/json" id="secoursActus">{
-  "maj": "2026-12-05T11:30:00Z",
-  "source": "https://www.saintjeannet.org/",
+  "maj": "2026-12-05T11:27:23Z",
+  "source": "https://www.saintjeannet.org/feed/",
   "items": [
-    {"titre": "Travaux sur les réseaux d'eaux usées – Chemin du Moulin et chemin du Peyron", "date": "2026-12-02", "lien": "https://www.saintjeannet.org/travaux-sur-les-reseaux-deaux-usees-chemin-du-moulin-et-chemin-du-peyron/"},
-    {"titre": "Marché de Noël de Saint-Jeannet", "date": "2026-12-02", "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"},
-    {"titre": "L'ÉCOLE DES LUTINS🎄", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"},
-    {"titre": "Fermetures exceptionnelles de la poste communale", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/fermetures-exceptionnelles-de-la-poste-communale/"},
-    {"titre": "Agence mobile vous rend visite", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/agence-mobile-vous-rend-visite/"},
-    {"titre": "📢 INFO TRAVAUX – Sentier du Baou de Saint-Jeannet", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"},
-    {"titre": "🍽️ Du nouveau dans les assiettes de nos écoliers", "date": "2026-12-01", "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"},
-    {"titre": "Concours de gourmandises de Noël", "date": "2026-11-27", "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"},
-    {"titre": "Programmation culturelle hivernale 2026-2027", "date": "2026-11-24", "lien": "https://www.saintjeannet.org/programmation-culturelle-hivernale-2026-2027/"},
-    {"titre": "🎄✨ LE CALENDRIER DE L'AVENT DE LA COMMUNE EST DE RETOUR ! 🎁", "date": "2026-11-21", "lien": "https://www.saintjeannet.org/calendrier-de-lavent-de-la-commune/"}
+    {
+      "titre": "Travaux sur les réseaux d’eaux usées – Chemin du Moulin et chemin du Peyron",
+      "date": "2026-12-02",
+      "lien": "https://www.saintjeannet.org/travaux-sur-les-reseaux-deaux-usees-chemin-du-moulin-et-chemin-du-peyron/"
+    },
+    {
+      "titre": "Marché de Noël de Saint-Jeannet",
+      "date": "2026-12-02",
+      "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"
+    },
+    {
+      "titre": "L’ÉCOLE DES LUTINS🎄",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
+    },
+    {
+      "titre": "Fermetures exceptionnelles de la poste communale",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/fermetures-exceptionnelles-de-la-poste-communale/"
+    },
+    {
+      "titre": "Agence mobile vous rend visite",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/agence-mobile-vous-rend-visite/"
+    },
+    {
+      "titre": "📢 INFO TRAVAUX – Sentier du Baou de Saint-Jeannet",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"
+    },
+    {
+      "titre": "🍽️ Du nouveau dans les assiettes de nos écoliers",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"
+    },
+    {
+      "titre": "Arrêtés municipaux pour les festivités de Noël",
+      "date": "2026-11-27",
+      "lien": "https://www.saintjeannet.org/arretes-municipaux-pour-les-festivites-de-noel/"
+    },
+    {
+      "titre": "Concours de gourmandises de Noël",
+      "date": "2026-11-27",
+      "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"
+    },
+    {
+      "titre": "Mutuelle santé pour tous les Saint-Jeannois",
+      "date": "2026-11-24",
+      "lien": "https://www.saintjeannet.org/mutuelle-sante-pour-tous-les-saint-jeannois/"
+    }
   ]
 }</script><!--/SECOURS-->
 <nav>
@@ -602,9 +642,10 @@ function construireListes(agenda,actus){
   const ag=(agenda.items||[]).filter(e=>e.debut&&e.fin&&e.fin>=auj);
   const enCours=ag.filter(e=>e.debut<=auj);
   const aVenir=ag.filter(e=>e.debut>auj&&e.debut<=ajoutJours(auj,JOURS_AVENIR)).sort((a,b)=>a.debut.localeCompare(b.debut));
-  const liensAgenda=new Set(ag.map(e=>e.lien));
+  const norm=u=>{try{return decodeURI(u||"").toLowerCase().replace(/\/$/,"");}catch(e){return String(u||"").toLowerCase();}};
+  const liensAgenda=new Set(ag.map(e=>norm(e.lien)));
   const limite=ajoutJours(auj,-JOURS_ACTUS);
-  const recentes=(actus.items||[]).filter(a=>a.date&&a.date>=limite&&!liensAgenda.has(a.lien)).sort((a,b)=>b.date.localeCompare(a.date));
+  const recentes=(actus.items||[]).filter(a=>a.date&&a.date>=limite&&!liensAgenda.has(norm(a.lien))).sort((a,b)=>b.date.localeCompare(a.date));
   NAVETTE_SPECIALE=ag.filter(e=>e.navette&&/^\d{1,2}:\d{2}-\d{1,2}:\d{2}$/.test(e.navette));
   return {enCours,aVenir,recentes};
 }
