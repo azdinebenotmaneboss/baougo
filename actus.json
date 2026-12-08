@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-06T16:57:13Z",
+  "maj": "2026-12-08T20:23:47Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "L’ÉCOLE DES LUTINS🎄",
+      "date": "2026-12-08",
+      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
+    },
     {
       "titre": "🎄🎶 LA MAGIE DU GOSPEL S’INVITE À SAINT-JEANNET ! ✨",
       "date": "2026-12-06",
@@ -16,16 +21,6 @@
       "titre": "Travaux sur les réseaux d’eaux usées – Chemin du Moulin et chemin du Peyron",
       "date": "2026-12-02",
       "lien": "https://www.saintjeannet.org/travaux-sur-les-reseaux-deaux-usees-chemin-du-moulin-et-chemin-du-peyron/"
-    },
-    {
-      "titre": "Marché de Noël de Saint-Jeannet",
-      "date": "2026-12-02",
-      "lien": "https://www.saintjeannet.org/marche-de-noel-de-saint-jeannet/"
-    },
-    {
-      "titre": "L’ÉCOLE DES LUTINS🎄",
-      "date": "2026-12-01",
-      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
     },
     {
       "titre": "Fermetures exceptionnelles de la poste communale",
@@ -51,6 +46,11 @@
       "titre": "Arrêtés municipaux pour les festivités de Noël",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/arretes-municipaux-pour-les-festivites-de-noel/"
+    },
+    {
+      "titre": "Concours de gourmandises de Noël",
+      "date": "2026-11-27",
+      "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"
     }
   ]
 }
