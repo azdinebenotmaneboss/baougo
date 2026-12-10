@@ -1,11 +1,16 @@
 {
-  "maj": "2026-12-08T20:23:47Z",
+  "maj": "2026-12-10T14:27:37Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
     {
-      "titre": "L’ÉCOLE DES LUTINS🎄",
+      "titre": "Conseil Municipal",
       "date": "2026-12-08",
-      "lien": "https://www.saintjeannet.org/lecole-des-lutins%f0%9f%8e%84/"
+      "lien": "https://www.saintjeannet.org/conseil-municipal/"
+    },
+    {
+      "titre": "📢 INFORMATION – FERMETURE PARTIELLE DU PARKING SAINT-BARBE",
+      "date": "2026-12-08",
+      "lien": "https://www.saintjeannet.org/parking/"
     },
     {
       "titre": "🎄🎶 LA MAGIE DU GOSPEL S’INVITE À SAINT-JEANNET ! ✨",
@@ -46,11 +51,6 @@
       "titre": "Arrêtés municipaux pour les festivités de Noël",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/arretes-municipaux-pour-les-festivites-de-noel/"
-    },
-    {
-      "titre": "Concours de gourmandises de Noël",
-      "date": "2026-11-27",
-      "lien": "https://www.saintjeannet.org/concours-de-gourmandises-de-noel/"
     }
   ]
 }
