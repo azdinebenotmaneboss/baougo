@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-10T14:27:37Z",
+  "maj": "2026-12-11T08:04:37Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "🎄✨ Les contes de Noël à la Médiathèque ✨🎄",
+      "date": "2026-12-10",
+      "lien": "https://www.saintjeannet.org/%f0%9f%8e%84%e2%9c%a8-les-contes-de-noel-a-la-mediatheque-%e2%9c%a8%f0%9f%8e%84/"
+    },
     {
       "titre": "Conseil Municipal",
       "date": "2026-12-08",
@@ -46,11 +51,6 @@
       "titre": "🍽️ Du nouveau dans les assiettes de nos écoliers",
       "date": "2026-12-01",
       "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"
-    },
-    {
-      "titre": "Arrêtés municipaux pour les festivités de Noël",
-      "date": "2026-11-27",
-      "lien": "https://www.saintjeannet.org/arretes-municipaux-pour-les-festivites-de-noel/"
     }
   ]
 }
