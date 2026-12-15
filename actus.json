@@ -1,21 +1,11 @@
 {
-  "maj": "2026-12-12T16:52:52Z",
+  "maj": "2026-12-15T11:25:43Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
     {
       "titre": "Enquête immersive : « Mystère au Pays des jouets » 🧸🕵️‍♂️",
       "date": "2026-12-12",
       "lien": "https://www.saintjeannet.org/enquete-immersive-mystere-au-pays-des-jouets-%f0%9f%a7%b8%f0%9f%95%b5%ef%b8%8f%e2%99%82%ef%b8%8f/"
-    },
-    {
-      "titre": "🎄🎶 LA MAGIE DU GOSPEL S’INVITE À SAINT-JEANNET ! ✨",
-      "date": "2026-12-11",
-      "lien": "https://www.saintjeannet.org/%f0%9f%8e%84%f0%9f%8e%b6-la-magie-du-gospel-sinvite-a-saint-jeannet-%e2%9c%a8/"
-    },
-    {
-      "titre": "LA MAGIE DE NOËL EN MUSIQUE À SAINT-JEANNET !",
-      "date": "2026-12-11",
-      "lien": "https://www.saintjeannet.org/la-magie-de-noel-en-musique-a-saint-jeannet/"
     },
     {
       "titre": "🎄✨ Les contes de Noël à la Médiathèque ✨🎄",
@@ -51,6 +41,16 @@
       "titre": "📢 INFO TRAVAUX – Sentier du Baou de Saint-Jeannet",
       "date": "2026-12-01",
       "lien": "https://www.saintjeannet.org/%f0%9f%93%a2-info-travaux-sentier-du-baou-de-saint-jeannet/"
+    },
+    {
+      "titre": "🍽️ Du nouveau dans les assiettes de nos écoliers",
+      "date": "2026-12-01",
+      "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"
+    },
+    {
+      "titre": "⚡ COUPURES DE COURANT À SAINT-JEANNET ⚡",
+      "date": "2026-11-27",
+      "lien": "https://www.saintjeannet.org/coupures/"
     }
   ]
 }
