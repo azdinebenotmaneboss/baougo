@@ -1,16 +1,11 @@
 {
-  "maj": "2026-12-15T11:25:43Z",
+  "maj": "2026-12-17T12:58:51Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
     {
       "titre": "Enquête immersive : « Mystère au Pays des jouets » 🧸🕵️‍♂️",
       "date": "2026-12-12",
       "lien": "https://www.saintjeannet.org/enquete-immersive-mystere-au-pays-des-jouets-%f0%9f%a7%b8%f0%9f%95%b5%ef%b8%8f%e2%99%82%ef%b8%8f/"
-    },
-    {
-      "titre": "🎄✨ Les contes de Noël à la Médiathèque ✨🎄",
-      "date": "2026-12-10",
-      "lien": "https://www.saintjeannet.org/%f0%9f%8e%84%e2%9c%a8-les-contes-de-noel-a-la-mediatheque-%e2%9c%a8%f0%9f%8e%84/"
     },
     {
       "titre": "Conseil Municipal",
@@ -51,6 +46,11 @@
       "titre": "⚡ COUPURES DE COURANT À SAINT-JEANNET ⚡",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/coupures/"
+    },
+    {
+      "titre": "Mutuelle santé pour tous les Saint-Jeannois",
+      "date": "2026-11-24",
+      "lien": "https://www.saintjeannet.org/mutuelle-sante-pour-tous-les-saint-jeannois/"
     }
   ]
 }
