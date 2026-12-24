@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-17T12:58:51Z",
+  "maj": "2026-12-24T13:49:30Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "Collecte des déchets : organisation exceptionnelle pendant les fêtes de fin d’année",
+      "date": "2026-12-24",
+      "lien": "https://www.saintjeannet.org/collecte-des-dechets-organisation-exceptionnelle-pendant-les-fetes-de-fin-dannee/"
+    },
     {
       "titre": "Enquête immersive : « Mystère au Pays des jouets » 🧸🕵️‍♂️",
       "date": "2026-12-12",
@@ -46,11 +51,6 @@
       "titre": "⚡ COUPURES DE COURANT À SAINT-JEANNET ⚡",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/coupures/"
-    },
-    {
-      "titre": "Mutuelle santé pour tous les Saint-Jeannois",
-      "date": "2026-11-24",
-      "lien": "https://www.saintjeannet.org/mutuelle-sante-pour-tous-les-saint-jeannois/"
     }
   ]
 }
