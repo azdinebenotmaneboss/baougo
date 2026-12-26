@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-24T13:49:30Z",
+  "maj": "2026-12-26T12:58:20Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "🎄 COLLECTE DES SAPINS DE NOËL",
+      "date": "2026-12-26",
+      "lien": "https://www.saintjeannet.org/%f0%9f%8e%84-collecte-des-sapins-de-noel/"
+    },
     {
       "titre": "Collecte des déchets : organisation exceptionnelle pendant les fêtes de fin d’année",
       "date": "2026-12-24",
@@ -46,11 +51,6 @@
       "titre": "🍽️ Du nouveau dans les assiettes de nos écoliers",
       "date": "2026-12-01",
       "lien": "https://www.saintjeannet.org/%f0%9f%8d%bd%ef%b8%8f-du-nouveau-dans-les-assiettes-de-nos-ecoliers/"
-    },
-    {
-      "titre": "⚡ COUPURES DE COURANT À SAINT-JEANNET ⚡",
-      "date": "2026-11-27",
-      "lien": "https://www.saintjeannet.org/coupures/"
     }
   ]
 }
