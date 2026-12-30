@@ -1,7 +1,12 @@
 {
-  "maj": "2026-12-29T21:11:41Z",
+  "maj": "2026-12-30T23:45:20Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "Police municipale",
+      "date": "2026-12-30",
+      "lien": "https://www.saintjeannet.org/police-municipale/"
+    },
     {
       "titre": "🎄 COLLECTE DES SAPINS DE NOËL",
       "date": "2026-12-26",
@@ -26,11 +31,6 @@
       "titre": "Travaux sur les réseaux d’eaux usées – Chemin du Moulin et chemin du Peyron",
       "date": "2026-12-02",
       "lien": "https://www.saintjeannet.org/travaux-sur-les-reseaux-deaux-usees-chemin-du-moulin-et-chemin-du-peyron/"
-    },
-    {
-      "titre": "Fermetures exceptionnelles de la poste communale",
-      "date": "2026-12-01",
-      "lien": "https://www.saintjeannet.org/fermetures-exceptionnelles-de-la-poste-communale/"
     },
     {
       "titre": "🍽️ Du nouveau dans les assiettes de nos écoliers",
