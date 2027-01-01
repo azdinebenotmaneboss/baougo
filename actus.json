@@ -1,7 +1,17 @@
 {
-  "maj": "2026-12-30T23:45:20Z",
+  "maj": "2027-01-01T16:40:04Z",
   "source": "https://www.saintjeannet.org/feed/",
   "items": [
+    {
+      "titre": "✨ Meilleurs vœux 2027 ✨",
+      "date": "2027-01-01",
+      "lien": "https://www.saintjeannet.org/%e2%9c%a8-meilleurs-voeux-2027-%e2%9c%a8/"
+    },
+    {
+      "titre": "La Médiathèque est désormais gratuite pour tous !",
+      "date": "2027-01-01",
+      "lien": "https://www.saintjeannet.org/mediathequegratuite/"
+    },
     {
       "titre": "Police municipale",
       "date": "2026-12-30",
@@ -41,16 +51,6 @@
       "titre": "⚡ COUPURES DE COURANT À SAINT-JEANNET ⚡",
       "date": "2026-11-27",
       "lien": "https://www.saintjeannet.org/coupures/"
-    },
-    {
-      "titre": "Mutuelle santé pour tous les Saint-Jeannois",
-      "date": "2026-11-24",
-      "lien": "https://www.saintjeannet.org/mutuelle-sante-pour-tous-les-saint-jeannois/"
-    },
-    {
-      "titre": "Programmation culturelle hivernale 2026-2027",
-      "date": "2026-11-24",
-      "lien": "https://www.saintjeannet.org/programmation-culturelle-hivernale-2026-2027/"
     }
   ]
 }
